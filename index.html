@@ -121,6 +121,57 @@ h1{line-height:0}#logo{width:clamp(235px,37vh,360px);height:auto;image-rendering
 .won .total{color:#9b2517}
 #hint{font-size:.875rem;color:white;background:#17193ee8;border-radius:7px;padding:5px 11px;text-align:center}
 #raceFoot,#endFoot{margin-top:5px}#auto{min-width:165px}
+/* Live race log. The track sets the height and only the history scrolls. */
+.raceLog{
+ --logcols:34px minmax(0,1fr) 29px 39px;--logspace:7px;
+ min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+ width:100%;text-align:left;background:var(--paper)
+}
+.logHead{min-height:44px;display:flex;align-items:center;justify-content:space-between;background:var(--dark);padding:5px 9px 7px 12px;color:white}
+.logHead h3{display:flex;align-items:center;gap:7px;margin:0;font-size:1.1rem;letter-spacing:-.025em}
+.logHead .ico{color:var(--ink);width:1.25em;height:1.25em}
+#recap{font-size:.875rem;padding:5px 10px 7px;min-height:32px;color:var(--ink);border:2px solid var(--ink);border-radius:7px;--lip:#edbc70;--shine:#fff;box-shadow:inset 0 -3px var(--lip),inset 0 2px var(--shine),0 1px #131332}
+#recap:disabled{display:none}
+#logFeed{
+ flex:1 1 0;height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ae8059 #fae4ba;
+ overflow-anchor:none;overscroll-behavior:contain;scroll-padding-block:30px 3px;padding-bottom:5px
+}
+#logFeed:focus-visible,.logEntry:focus-visible{outline:3px solid #2163c4;outline-offset:-3px;box-shadow:none!important}
+.rollBand,.logEntry{width:100%;display:grid;grid-template-columns:var(--logcols);align-items:center;column-gap:var(--logspace);padding-inline:10px;line-height:1.13}
+.rollBand{position:sticky;top:0;z-index:1;min-height:29px;font-size:.875rem;font-weight:900;color:#5f3518;background:#f6dfb7;border-bottom:1px solid #d29f61}
+.rollGroup:first-child .rollBand{background:#ffda61;color:#492416;border-color:#eba135}
+.rollBand h4{grid-column:1/3;font-size:.95rem;margin:0;letter-spacing:-.02em}
+.rollBand span{text-align:center}
+#logFeed>.rollBand{display:flex;align-items:center}
+.logEntry{position:relative;border-bottom:1px solid #e3cba4;text-align:left;padding-block:7px;row-gap:2px}
+.logEntry .portrait{width:34px;border:2px solid var(--team);border-radius:6px;grid-row:1/3;align-self:start;margin-top:2px}
+.logEntry strong{font-size:1rem;font-weight:900;letter-spacing:-.025em;color:var(--tone);overflow-wrap:anywhere}
+#logFeed>.logEntry strong{grid-column:2/-1}
+.logDie,.logMove{text-align:center;font-variant-numeric:tabular-nums}
+.logDie{font-size:.89rem;justify-self:center;background:white;color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;min-width:22px;padding:2px;box-shadow:inset 0 -2px #cecad5}
+.logMove{font-size:1.08rem;font-weight:900}
+.logReasons{grid-column:2/-1;display:grid;gap:3px;color:#43354a;font-weight:600;font-size:.90rem;line-height:1.2}
+.logReason{display:flex;align-items:baseline;gap:5px}
+.logReason b{display:inline-block;font-weight:900;min-width:1.9em;text-align:center;line-height:1.2;border-radius:4px;flex:none;font-variant-numeric:tabular-nums}
+.logReason .plus{color:#005441;background:#b7f2cb}
+.logReason .minus{color:#92203c;background:#ffd1c8}
+.logNote{padding:16px;text-align:center;color:#68523f;font-size:.91rem;line-height:1.3}
+@media(hover:hover){
+ .logEntry:hover{background:var(--pale)}
+ .logEntry:hover strong{text-decoration:underline}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rollGroup:first-child .rollBand{animation:logFlash .55s ease-out}
+}
+@keyframes logFlash{from{background:#fff9ac}to{background:#ffda61}}
+@media(min-width:901px),(min-width:800px) and (max-height:850px){
+ #game:has(#race:not([hidden])){width:min(1420px,96vw)}
+ #race{display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,24vw,352px);align-items:stretch}
+ #race>*{grid-column:1/-1}
+ #race .course{grid-area:2/1}
+ #race .raceLog{grid-area:2/2;height:auto}
+ #hint{justify-self:center}
+}
 body:has(#outcome[open]){overflow:hidden}
 #outcome{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:14px;background:transparent;border:0;overflow:auto;overscroll-behavior:contain}
 #outcome[open]{display:flex}
@@ -308,6 +359,74 @@ td:last-child{text-align:right;font-weight:900}.summary{margin:10px 0 4px}
  .person b{font-size:.77rem}#race{--pad:13px}
  .card .bio{padding-inline:6px}.bio strong{font-size:.96rem}
 }
+@media(min-width:901px) and (max-width:1120px){
+ .lane{grid-template-columns:175px 74px 1fr 49px}
+ .raceLog{--logspace:5px}
+ .person{padding-inline:4px;gap:5px}
+ .person .portrait{width:34px}
+ .person b{font-size:.90rem}
+}
+@media(min-width:901px) and (max-height:1080px){
+ #game:has(#race:not([hidden])){--gap:clamp(8px,1.13svh,14px);padding-block:9px 15px}
+ #race{--lane:clamp(44px,6.65svh,78px)}
+ #raceFoot,#endFoot{margin-top:1px}
+ .commentary{padding-block:6px}
+}
+@media(min-width:901px) and (max-height:705px){
+ #hint{display:none}
+}
+@media(max-width:900px){
+ #game:has(#race:not([hidden])){--gap:7px;padding-bottom:13px}
+ #race{--lane:clamp(40px,5.5svh,60px)}
+ #hint{display:none}
+ .raceLog{height:clamp(145px,calc(51svh - 239px),254px)}
+ .logHead{min-height:37px;padding:2px 6px 3px 10px}
+ .logHead h3{font-size:1rem}
+ .logEntry{padding-block:5px}
+ .rollBand{min-height:25px}
+ .logNote{padding:9px}
+ #raceFoot,#endFoot{margin-top:0}
+}
+@media(min-width:576px) and (max-width:900px){
+ .raceLog{height:clamp(125px,calc(51svh - 280px),245px)}
+ .commentary{padding-block:5px}
+}
+@media(min-width:800px) and (max-width:900px) and (max-height:850px){
+ #race{--lane:clamp(45px,6.8svh,58px);--pad:18px;grid-template-columns:minmax(0,1fr) 280px}
+ .raceLog{--logspace:4px}
+ .lane{grid-template-columns:135px 67px 1fr 42px}
+}
+@media(max-width:740px){
+ #game:has(#race:not([hidden])) #teams{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #game:has(#race:not([hidden])) .team{display:flex;justify-content:center;padding:4px 2px 5px 6px}
+ #game:has(#race:not([hidden])) .team .info{flex-direction:column;gap:1px;align-items:center}
+ #game:has(#race:not([hidden])) .slots{display:none}
+ .commentary{padding:4px 6px}
+ .commentary h2{font-size:1rem}
+ #call{font-size:.875rem}
+ .logEntry{padding-inline:8px}
+}
+@media(max-width:359px){
+ #game:has(#race:not([hidden])) .team b{font-size:.78rem}
+ #game:has(#race:not([hidden])) .team b .stars{gap:0;font-size:.65rem}
+ .raceLog{--logspace:4px}
+ .lane{grid-template-columns:84px 41px 1fr 33px}
+}
+@media(max-width:575px) and (max-height:773px){
+ #game:has(#race:not([hidden])){--gap:6px}
+ .lane .person small{position:absolute;clip-path:inset(50%)}
+ .dice{flex-direction:row}
+ .add{font-size:.78rem}
+ .lane{grid-template-columns:86px 51px 1fr 34px}
+ #race{--lane:clamp(35px,5.45svh,42px)}
+}
+@media(max-width:575px) and (max-height:710px){
+ #game:has(#race:not([hidden])) .team .money{display:none}
+ .raceLog{height:clamp(123px,calc(50svh - 198px),145px)}
+ .logEntry{padding-block:4px}
+ #game:has(#race:not([hidden])){padding-block:5px 10px}
+ .commentary{padding-block:2px;gap:1px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 </style>
@@ -356,9 +475,15 @@ td:last-child{text-align:right;font-weight:900}.summary{margin:10px 0 4px}
     </div>
     <div class="footer" id="endFoot" hidden>
       <button class="button" id="resultView">Results</button>
-      <button class="button" id="recap"><i data-icon="dice"></i>Race log</button>
       <button class="button primary" id="next"></button>
     </div>
+    <aside class="panel raceLog" aria-labelledby="logTitle">
+      <div class="logHead">
+        <h3 id="logTitle"><i data-icon="dice"></i>Race log</h3>
+        <button class="button" id="recap" aria-haspopup="dialog" disabled>All rolls</button>
+      </div>
+      <div id="logFeed" role="log" aria-label="Roll effects, newest first" aria-relevant="additions" tabindex="0"></div>
+    </aside>
     <div id="hint"></div>
   </section>
 </main>
@@ -436,38 +561,38 @@ const Cup=(()=>{
   for(let i=0;i<8;i++){
    const {id,die:prev,pos}=field[i],v=dice[i],j=i^1,p=dice[j],friend=name(field[j].id);
    const add=(n,why)=>give(i,n,why);
-   function steal(k){give(k,-1,name(id)+' steals 1');}
+   function steal(k){give(k,-1,'Stolen by '+name(id));}
    switch(id){
     case 0: if(freq[v]>1)add(2,'Matched '+name(field[dice.findIndex((d,k)=>d===v&&k!==i)].id));break;
-    case 1: add(3,'Short die bonus');break;
+    case 1: add(3,'Short die (1–3)');break;
     case 2: if(v===Math.max(...dice))add(4,'Highest roll');break;
-    case 3: {const n=field.filter((f,k)=>k!==j&&f.pos>pos).length;add(n,n+' ahead');break;}
-    case 4: if(v%2===0&&p%2===0)add(4,'Two even rolls');break;
+    case 3: {const n=field.filter((f,k)=>k!==j&&f.pos>pos).length;add(n,n+(n===1?' rival':' rivals')+' ahead');break;}
+    case 4: if(v%2===0&&p%2===0)add(4,'Both even ('+v+' and '+p+')');break;
     case 5: if(v===1)add(7,'A 1 becomes 8');break;
     case 6: if(v===prev)add(7,'Repeated a '+v);break;
     case 7: if(freq[6]>=2)add(3,freq[6]+' sixes');break;
     case 10: if(freq[6]===0)add(5,'No sixes');break;
-    case 11: if(v===p){add(3,'Matched '+friend);give(j,3,'Matched Emily');}break;
+    case 11: if(v===p){add(3,'Matched '+friend);give(j,3,'Emily’s team bonus on a match');}break;
     case 12: if(p<=2)add(3,friend+' rolled '+p);break;
     case 13: {const missing=seats.concat(4,5).map(n=>n+1).filter(n=>!freq[n]);add(missing.length,'Missing '+missing.join(', '));break;}
-    case 14: if(field[j].pos!==pos)give(field[j].pos>pos?i:j,3,'Augustus helps the trailer');break;
+    case 14: if(field[j].pos!==pos)give(field[j].pos>pos?i:j,3,field[j].pos>pos?'Behind '+friend:'Behind Augustus');break;
     case 15: if(v===Math.min(...dice))add(6,'Lowest roll');break;
     case 16: {
      let stolen=0;
      dice.forEach((d,k)=>{if(k!==i&&k!==j&&d===v){steal(k);stolen++;}});
-     add(stolen,'Stole from matching rivals');break;
+     add(stolen,'Stole from '+stolen+' matching '+(stolen===1?'rival':'rivals'));break;
     }
     case 17: {
      let stolen=0;
      dice.forEach((d,k)=>{if(k!==i&&d===6){steal(k);stolen++;}});
-     add(stolen,'Stole from other sixes');break;
+     add(stolen,'Stole from '+stolen+' other '+(stolen===1?'six':'sixes'));break;
     }
-    case 18: if(p>v)add(6-v,friend+' rolled higher');break;
+    case 18: if(p>v)add(6-v,friend+' rolled higher ('+p+')');break;
     case 19: if(freq[v]===1)add(4,'Unique roll');break;
-    case 20: if(p%2)add(2,friend+' rolled odd');break;
-    case 21: if(v<=2)give(j,2,'Ferryman rolled '+v);break;
+    case 20: if(p%2)add(2,friend+' rolled odd ('+p+')');break;
+    case 21: if(v<=2)give(j,2,'The Ferryman rolled '+v);break;
     case 22: add(freq[1],freq[1]===1?'One die shows 1':freq[1]+' dice show 1');break;
-    case 23: if(field.some((f,k)=>k!==i&&f.pos===pos))add(2,'Shared space');break;
+    case 23: if(field.some((f,k)=>k!==i&&f.pos===pos))add(2,pos?'Shared space '+pos:'Shared start');break;
    }
   }
   for(const r of tracks){r.move=Math.max(0,r.die+r.bonus);r.pos+=r.move;}
@@ -1100,12 +1225,18 @@ const dots=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
    row.die.innerHTML=dots[d].map(n=>'<i style="grid-area:'+(Math.floor((n-1)/3)+1)+'/'+((n-1)%3+1)+'"></i>').join('');
    row.die.setAttribute('aria-label','Rolled '+d);
  }
- const calculation=r=>r.events.map(e=>e.why+' ('+positive(e.n)+')').join(' · ')||'No modifier';
+ // Both the log and the runner cards can see the dice after the reveal,
+ // even while the runners are still moving. Never commit a roll here.
+ function visibleRolls(){
+   return pending&&ticks>=430?g.history.concat([pending.field]):g.history;
+ }
+ function specialDie(id){
+   return id===8?'Die faces 1, 5, 6, 6, 6, 6':id===9?'Always rolls a 5':'';
+ }
+ const calculation=r=>[specialDie(r.id),...r.events.map(e=>e.why+' ('+positive(e.n)+')')].filter(Boolean).join(' · ')||'No modifier';
  function examine(i){
    const id=g.field[i].id;
-   const history=g.history.slice();
-   if(pending&&ticks>=430)history.push(pending.field);
-   const rows=history.map((field,j)=>{
+   const rows=visibleRolls().map((field,j)=>{
     const r=field[i];
     return '<tr><th>'+(j+1)+'</th><td>'+r.die+'</td><td>'+calculation(r)+'</td><td>'+r.move+'</td><td>'+r.pos+'</td></tr>';
    }).join('');
@@ -1113,12 +1244,55 @@ const dots=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
      (rows?'<table><thead><tr><th>Roll</th><th>Die</th><th>Ability</th><th>Move</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table>':''));
  }
  function recap(){
-   modal('Race '+g.number+' · Roll by roll',g.history.map((field,j)=>{
+   modal('Race '+g.number+' · Roll by roll',visibleRolls().map((field,j)=>{
     return '<h3 class="summary">Roll '+(j+1)+'</h3><table><thead><tr><th>Runner</th><th>Die</th><th>Effects</th><th>Move</th><th>Total</th></tr></thead><tbody>'+
     field.map(r=>'<tr class="t'+r.team+'"><th style="color:var(--tone)">'+name(r.id)+'</th><td>'+r.die+'</td><td>'+calculation(r)+'</td><td>'+r.move+'</td><td>'+r.pos+'</td></tr>').join('')+'</tbody></table>';
-   }).join(''));
+   }).reverse().join(''));
  }
  $('recap').onclick=recap;
+ const feed=$('logFeed');
+ let logged=0;
+ function logEntry(r,i,preview=false){
+   const die=specialDie(r.id);
+   if(!preview&&!die&&!r.events.length)return '';
+   const movement='<span class="logDie"><span class="sr">Rolled </span>'+r.die+'</span>'+
+    '<b class="logMove"><span class="sr">Moved </span>'+r.move+'</b>';
+   const effects=r.events.map(e=>'<span class="logReason"><b class="'+(e.n<0?'minus':'plus')+'">'+
+      positive(e.n)+'</b>'+e.why+'</span>').join('');
+   return '<button class="logEntry t'+r.team+'" data-lane="'+i+'" aria-haspopup="dialog">'+portrait(r.id)+
+    '<strong>'+name(r.id)+'</strong>'+(preview?'':movement)+
+    '<span class="logReasons">'+(preview?roster[r.id].rule:effects+(die?'<span>'+die+'</span>':''))+'</span></button>';
+ }
+ function resetLog(){
+   logged=0;feed.replaceChildren();feed.scrollTop=0;
+   $('recap').disabled=true;
+   if(!g.history.length){
+     feed.innerHTML='<div class="rollBand">Your runners</div>'+g.field.slice(0,2).map((r,i)=>logEntry(r,i,true)).join('')+
+      '<p class="logNote">Bonuses and steals appear here as you race.</p>';
+   }else updateLog();
+ }
+ function updateLog(){
+   const rolls=visibleRolls();
+   if(rolls.length<=logged)return;
+   if(!logged)feed.replaceChildren();
+   $('recap').disabled=false;
+   // Preserve the reader's place when they scroll back during autoplay.
+   const offset=feed.scrollTop,oldHeight=feed.scrollHeight;
+   while(logged<rolls.length){
+     const field=rolls[logged++];
+     const entries=field.map((r,i)=>logEntry(r,i)).join('');
+     const group=document.createElement('section');
+     group.className='rollGroup';
+     group.innerHTML='<div class="rollBand"><h4>Roll '+logged+'</h4>'+(entries?'<span>Die</span><span>Move</span>':'')+'</div>'+
+        (entries||'<p class="logNote">No abilities triggered. Everyone moved their roll.</p>');
+     feed.prepend(group);
+   }
+   feed.scrollTop=offset>2?offset+feed.scrollHeight-oldHeight:0;
+ }
+ feed.onclick=e=>{
+   const entry=e.target.closest('[data-lane]');
+   if(entry)examine(Number(entry.dataset.lane));
+ };
  function lane(r,i){
    const row=document.createElement('div');row.className='lane t'+r.team;
    row.innerHTML='<button class="person" title="'+roster[r.id].rule+'">'+portrait(r.id)+'<b>'+name(r.id)+'<small>'+teamNames[r.team]+'</small></b></button>'+
@@ -1172,6 +1346,7 @@ const dots=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
  }
  function showTrigger(){
   reveal(pending.field);
+  updateLog();
   const triggered=pending.field.filter(r=>r.events.length).sort((a,b)=>Math.abs(b.bonus)-Math.abs(a.bonus));
   const focus=triggered.find(r=>r.team===0&&r.bonus!==0)||triggered[0];
   const line=focus?name(focus.id)+' · '+calculation(focus):'Straight rolls for everyone';
@@ -1228,6 +1403,7 @@ const dots=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
  outcome.onclose=()=>{if(!outcome.open)stopEffects();};
  function victory(play=true){
    autoplay=busy=one=false;pending=null;
+   updateLog();
    const win=g.winner,first=g.field.filter(f=>f.team===win).sort((a,b)=>b.pos-a.pos)[0];
    const who=win===0?'You win':teamNames[win]+' wins';
    const champ=g.phase==='champion';
@@ -1272,27 +1448,28 @@ const dots=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
  $('auto').onclick=()=>{
    if(g.phase!=='race')return;
    tap();autoplay=!autoplay;one=false;
+   if(autoplay)feed.scrollTop=0;
    if(!busy&&autoplay)delay=620;
    controls();
  };
  $('step').onclick=()=>{
    if(g.phase!=='race')return;
-   enableAudio();autoplay=true;one=true;delay=620;controls();
+   feed.scrollTop=0;enableAudio();autoplay=true;one=true;delay=620;controls();
  };
  $('finishNow').onclick=()=>{
    if(g.phase!=='race')return;
-   enableAudio();
+   feed.scrollTop=0;enableAudio();
    if(pending)Cup.commit(g,pending);
    while(g.phase==='race')Cup.commit(g,Cup.resolve(g.field,Cup.roll(g.field)));
    reveal(g.field);move(g.field,1);victory();
  };
  function drawRace(){
   $('lanes').replaceChildren();rows=g.field.map(lane);frame=-1;
-  reveal(g.field);move(g.field,1);controls();
+  reveal(g.field);move(g.field,1);controls();resetLog();
   if(g.phase!=='race'){victory(false);return;}
   if(g.history.length)setCall('Roll '+g.history.length,'Paused · Resume when ready');
   else setCall('On your marks!','First to 20 · Extra spaces count');
-  $('hint').textContent='Select a runner to see their ability and roll history.';
+  $('hint').textContent='Select a runner or a log entry to see their ability and roll history.';
   last=performance.now();anim=requestAnimationFrame(tick);
  }
  function display(){

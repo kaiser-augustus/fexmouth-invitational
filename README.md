@@ -12,6 +12,6 @@ Draft two runners from a cast of 24 and race three computer-controlled teams. Th
 4. **Race to 20.** Everyone rolls at once. Abilities use the original dice and positions before movement. The race ends when someone reaches or passes 20. The highest total wins, including extra spaces. Tied teams compare their other runners, then draw lots if still tied.
 5. **Draft again.** The winning team earns 2 gold and the others earn 1. Unspent gold carries over. All eight runners rest for the next race.
 
-Use **Pause** and **Roll once** to step through a race. Select a runner to inspect their movement. After the finish, choose **View track** to see the race log, or **Results** to replay the finish.
+Use **Pause** and **Roll once** to step through a race. The **Race log** shows the die, each bonus or penalty, and the resulting move. Select an entry to inspect that runner or **All rolls** to see the full field. After the finish, choose **View track** to revisit the log or **Results** to replay the finish.
 
 The game, artwork, and sound effects are all in `index.html`. You can also open it offline. Your current cup is saved in the browser when local storage is available.
